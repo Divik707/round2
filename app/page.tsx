@@ -1,65 +1,104 @@
+"use client";
+import { World } from "../components/ui/globe";
 import Image from "next/image";
+import cryoteLogo from "../images/Cryote2.png";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [showHint, setShowHint] = useState(false);
+  useEffect(() => {
+    const handleContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
+      alert("Try something new instead right click 😉");
+    };
+    document.addEventListener("contextmenu", handleContextMenu);
+    return () => document.removeEventListener("contextmenu", handleContextMenu);
+  }, []);
+
+  const globeConfig = {
+    pointSize: 3,
+    globeColor: "#062056",
+    showAtmosphere: true,
+    atmosphereColor: "#FFFFFF",
+    atmosphereAltitude: 0.2,
+    emissive: "#220038",
+    emissiveIntensity: 0.2,
+    shininess: 0.9,
+    polygonColor: "rgba(255, 255, 255, 0.7)",
+    ambientLight: "#ffffff",
+    directionalLeftLight: "#ffffff",
+    directionalTopLight: "#ffffff",
+    pointLight: "#ffffff",
+    arcTime: 2000,
+    arcLength: 0.9,
+    rings: 1,
+    maxRings: 3,
+    autoRotate: true,
+    autoRotateSpeed: 1,
+  };
+
+  const data = [
+    {
+      order: 1,
+      startLat: 37.7749,
+      startLng: -122.4194,
+      endLat: 51.5074,
+      endLng: -0.1278,
+      arcAlt: 0.3,
+      color: "#ff0077",
+    },
+    {
+      order: 2,
+      startLat: 28.6139,
+      startLng: 77.209,
+      endLat: 35.6895,
+      endLng: 139.6917,
+      arcAlt: 0.25,
+      color: "#00ffff",
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="h-screen w-full relative">
+      <div className="flex items-center justify-center px-8 py-4">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src={cryoteLogo}
+          alt="CryOte Logo"
+          width={120}
+          height={120}
+          className="object-contain"
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      </div>
+
+      <div className="flex flex-col justify-center items-center mt-20">
+        <p className="text-5xl text-white px-4 py-2 rounded-md">
+          CSI
+        </p>
+        <p className="text-xl text-white px-4 py-2 rounded-md">
+          Computer Society Of India 
+        </p>
+      </div>
+
+      <World globeConfig={globeConfig} data={data} />
+
+      <div
+        className="ml-200 text-5xl text-white cursor-pointer relative"
+        onMouseEnter={() => setShowHint(true)}
+        onMouseLeave={() => setShowHint(false)}
+      >
+        Want some hints?
+        <div
+          className={`absolute top-12 left-0 text-5xl text-white bg-black px-3 py-1 rounded-md shadow-lg transition-opacity duration-300 ${
+            showHint ? "opacity-100 delay-150" : "opacity-0"
+          }`}
+        >
+          Try inspecting
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="h-1">
         </div>
-      </main>
+        {}
+      </div>
     </div>
   );
 }
